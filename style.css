@@ -1,0 +1,149 @@
+/* =====================================================
+   GAYA PORTOFOLIO MAP
+   Warna utama ada di :root. Ubah di sini untuk mengganti tema.
+   ===================================================== */
+:root{
+  --krem:#FBF8E8;        /* latar halaman */
+  --gading:#FFFDF3;      /* kertas di dalam map */
+  --biru:#2FA3E0;        /* sampul map */
+  --biru-tua:#1D63B8;    /* badan map dan judul */
+  --biru-muda:#BFE3F7;
+  --arang:#2B2B2D;       /* label dan teks gelap */
+  --durasi:.8s;          /* kecepatan animasi (samakan dengan DURASI di js/skrip.js) */
+  --lengkung:cubic-bezier(.45,.05,.2,1);
+  --judul:clamp(3rem,12.5vw,10rem); /* diatur ulang oleh js/skrip.js agar pas dengan lebar layar */
+}
+body{background:var(--krem);color:var(--arang);font-family:'Figtree',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h2,h3,.raksasa,.nama-blok strong{font-family:'Syne','Figtree',sans-serif}
+h2{font-weight:800;color:var(--biru-tua);font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.02em;line-height:1;margin-bottom:1rem}
+h3{font-weight:700;color:var(--biru-tua);font-size:1.1rem;margin:1.2rem 0 .4rem}
+.isi{max-width:62ch;line-height:1.65}
+.kecil{font-weight:700;color:var(--biru-tua);margin-bottom:.4rem}
+
+/* ----- Kepala: strip tipis + judul raksasa ----- */
+.panggung{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.strip{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;padding-bottom:8px;border-bottom:1px solid var(--arang)}
+.strip-tutup{background:none;border:0;padding:0;font:inherit;color:inherit;text-transform:uppercase;cursor:pointer}
+.strip-tutup:hover{color:var(--biru-tua);text-decoration:underline}
+.strip span{text-transform:uppercase}
+.raksasa-bungkus{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--durasi) var(--lengkung)}
+.raksasa-bungkus>div{overflow:hidden;min-height:0;display:flex;justify-content:center}
+.raksasa{font-weight:800;font-size:var(--judul);letter-spacing:-.04em;line-height:1.05;padding:.08em .04em .02em;margin:0 auto;width:max-content;max-width:none;color:var(--arang);white-space:nowrap}
+.panggung.terbuka .raksasa-bungkus{grid-template-rows:0fr}
+
+/* ----- Map ----- */
+.map{position:relative;z-index:1;perspective:1700px;height:clamp(520px,72vh,640px);margin-top:calc(var(--judul)*-.42 + 60px);background:var(--biru-tua);border-radius:8px 16px 16px 8px;box-shadow:0 30px 50px -24px rgba(29,99,184,.6);transition:margin-top var(--durasi) var(--lengkung)}
+.panggung.terbuka .map{margin-top:72px}
+.kertas-intip{position:absolute;left:6%;right:6%;top:8px;height:48px;background:var(--gading);border-radius:4px 4px 0 0;box-shadow:inset 0 -8px 0 #E6E0C6}
+
+/* ----- Tab -----
+   Tab menempel di tepi atas map dan "ditarik keluar" (tinggi bertambah), bukan melayang. */
+.tab-baris{position:absolute;left:22px;right:22px;top:-60px;height:60px;display:flex;align-items:flex-end;padding-left:8px;z-index:6;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tab-baris::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:112px;height:38px;margin-left:-12px;border:0;background:var(--biru-tua);color:#E8F3FC;font-weight:700;font-size:.92rem;padding:0 24px;
+  clip-path:polygon(0 100%,5% 30%,8% 8%,14% 0,86% 0,92% 8%,95% 30%,100% 100%);
+  filter:brightness(.92);transition:height .35s cubic-bezier(.3,1.3,.5,1),background .25s,filter .25s}
+.tab:first-child{margin-left:0}
+.tab:hover{height:48px;background:#2878D0;filter:none}
+.tab:focus-visible,.tombol:focus-visible,.karya:focus-visible,.strip-tutup:focus-visible{outline:3px solid var(--arang);outline-offset:-3px}
+.tab.aktif{height:56px;background:var(--arang);color:#fff;filter:none;z-index:2}
+.tab.aktif:hover{height:56px}
+
+/* ----- Lapisan (sampul dan halaman) -----
+   Setiap lapisan terlipat ke bawah saat dibuka (poros di sisi bawah). */
+.lapis{position:absolute;inset:14px;background:var(--gading);border-radius:6px;overflow-y:auto;padding:clamp(20px,4vw,44px);
+  transform-origin:50% 100%;transform:rotateX(-88deg) translateY(3%);opacity:0;visibility:hidden;filter:brightness(.72);
+  transition:transform var(--durasi) var(--lengkung),opacity .3s ease-in calc(var(--durasi) * .55),filter var(--durasi) ease-in,visibility 0s linear var(--durasi)}
+.lapis.aktif{transform:none;opacity:1;visibility:visible;filter:none;
+  transition:transform var(--durasi) var(--lengkung),opacity .2s ease-out,filter var(--durasi) ease-out,visibility 0s}
+.lapis.diam{transition:none!important}
+/* Saat kursor berada di atas tab, sampul terangkat sedikit seperti hendak dibuka */
+@media (hover:hover){
+  .map:has(.tab:hover:not(.aktif)) .lapis.aktif{transform:rotateX(-7deg) translateY(1%);transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+}
+/* Kertas terangkat saat halaman baru terbuka */
+.lapis.muncul{animation:kertasNaik var(--durasi) var(--lengkung) both}
+@keyframes kertasNaik{from{transform:translateY(22px) scale(.98)}to{transform:none}}
+
+/* ----- Sampul ----- */
+.lapis-cover{inset:44px 0 0 0;background:var(--biru);border-radius:10px;overflow:visible;padding:0;box-shadow:0 -2px 0 rgba(255,255,255,.25) inset}
+.lapis-cover::before{content:"";position:absolute;left:24%;top:-30px;width:34%;height:36px;background:var(--biru);border-radius:16px 16px 0 0}
+.tag{position:absolute;background:var(--arang);color:#fff;border-radius:16px;padding:16px 22px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.tag-edisi{left:4%;top:12%;transform:rotate(-6deg);display:flex;gap:22px;align-items:center;font-size:1.05rem}
+.tag-edisi i{font-style:normal;opacity:.7}
+.tag-daftar{right:4%;bottom:10%;transform:rotate(-5deg);list-style:none;margin:0;display:grid;gap:8px;min-width:min(300px,80%)}
+.tag-daftar li::before{content:"✓";margin-right:10px;color:var(--biru-muda)}
+.slogan{position:absolute;left:4%;bottom:12%;margin:0;font-weight:700;font-size:clamp(.95rem,1.7vw,1.3rem);line-height:1.05;letter-spacing:-.01em;color:var(--arang)}
+.nama-blok{position:absolute;right:4%;top:14%;text-align:right;color:var(--arang)}
+.nama-blok strong{display:block;font-weight:800;font-size:clamp(2rem,5.6vw,4rem);letter-spacing:-.04em;line-height:.9}
+.nama-blok span{display:block;margin-top:8px;font-weight:500}
+.petunjuk{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);margin:0;font-size:.85rem;color:#fff;white-space:nowrap}
+
+/* ----- Isi halaman ----- */
+.judul-besar{font-family:'Syne',sans-serif;color:var(--biru-tua);font-weight:800;font-size:clamp(2.2rem,5.4vw,3.8rem);letter-spacing:-.03em;line-height:1;margin:0 0 .5rem}
+.profesi{font-size:1.15rem;font-weight:700;margin-bottom:1rem}
+.tombol{background:var(--arang);color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;transition:background .2s,transform .2s;margin-top:.6rem}
+.tombol:hover{background:var(--biru-tua);transform:translateY(-2px)}
+.tombol-kecil{padding:8px 18px;margin:0}
+.foto{margin:0 auto;max-width:260px;background:#fff;padding:10px 10px 36px;border-radius:6px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);transform:rotate(2.5deg);position:relative}
+.foto::before{content:"";position:absolute;top:-14px;left:50%;width:56px;height:20px;margin-left:-28px;background:var(--biru-muda);opacity:.9}
+.foto img{width:100%;height:auto;display:block}
+
+.daftar{padding-left:1.1rem;line-height:1.8}
+.keahlian{list-style:none;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1.4rem}
+.keahlian span{font-weight:700;display:block;margin-bottom:6px}
+.bilah{height:14px;background:var(--biru-muda);border-radius:8px;overflow:hidden}
+.bilah i{display:block;height:100%;width:0;background:var(--biru-tua);border-radius:8px;transition:width .9s var(--lengkung) .35s}
+.lapis.aktif .bilah i{width:var(--level)}
+
+.garis-waktu{border-left:3px solid var(--biru-tua);padding-left:22px;margin-top:1.2rem}
+.butir{position:relative;margin-bottom:1.6rem}
+.butir::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;background:var(--gading);border:3px solid var(--biru-tua);border-radius:50%}
+.butir h3{margin:.3rem 0 0}
+.jenis{background:var(--arang);color:#fff;font-size:.8rem;font-weight:700;padding:2px 12px;border-radius:10px}
+.periode{color:#555;font-size:.92rem;margin:.1rem 0 .3rem}
+
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 1.2rem}
+.filter .btn{border-radius:12px;font-weight:700}
+.item-karya.sembunyi{display:none}
+.item-karya{animation:muncul .4s ease both}
+.badge{border-radius:10px}
+.karya{display:block;width:100%;padding:0;border:0;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 0 0 3px var(--biru-tua);transition:transform .25s,box-shadow .25s}
+.karya:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 0 0 3px var(--biru-tua),6px 8px 0 var(--biru)}
+.karya img{width:100%;height:auto;display:block}
+
+.kontak{list-style:none;padding:0;margin-top:1.4rem;max-width:520px}
+.kontak li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--arang)}
+.kontak span{font-weight:700}
+.kontak .btn{flex:none;align-self:center}
+.kontak a{color:var(--biru-tua);font-weight:500;word-break:break-all}
+.kontak a:hover{color:var(--arang)}
+
+/* ----- Tablet ----- */
+@media (max-width:991.98px){
+  .nama-blok{top:12%}
+  .tag-edisi{top:10%}
+}
+/* ----- Telepon genggam ----- */
+@media (max-width:767.98px){
+  .kontak li{flex-wrap:wrap}
+  .strip span:nth-of-type(1){display:none}
+  .map{height:calc(100svh - 190px);min-height:500px}
+  .tab{min-width:96px;font-size:.84rem;padding:0 18px}
+  .lapis{inset:10px}
+  .lapis-cover{inset:40px 0 0 0}
+  .tag{padding:12px 16px;border-radius:14px}
+  .tag-edisi{left:5%;top:7%;font-size:.9rem;gap:14px}
+  .nama-blok{top:24%;right:5%}
+  .slogan{left:5%;bottom:30%}
+  .tag-daftar{right:5%;bottom:9%;font-size:.88rem;min-width:0;width:82%}
+  .petunjuk{bottom:2%;font-size:.78rem}
+  .kontak li{flex-direction:column;gap:2px}
+}
+
+/* ----- Hormati pengguna yang mengurangi animasi ----- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}
+}
+
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
