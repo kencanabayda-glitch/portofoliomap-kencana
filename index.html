@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- UBAH: judul dan deskripsi halaman -->
+  <title>Portofolio | [Nama Anda]</title>
+  <meta name="description" content="Portofolio kreator konten dan pengelola media sosial.">
+  <!-- UBAH: ganti alamat GitHub Pages Anda setelah situs diterbitkan -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portofolio | [Nama Anda]">
+  <meta property="og:description" content="Portofolio kreator konten dan pengelola media sosial.">
+  <meta property="og:locale" content="id_ID">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/gaya.css" rel="stylesheet">
+</head>
+<body>
+
+<main class="panggung" id="panggung">
+
+  <!-- Judul raksasa: tampil saat map tertutup, mengecil saat map dibuka -->
+  <header class="kepala">
+    <div class="strip">
+      <!-- Klik tulisan ini untuk menutup map kembali ke sampul -->
+      <button class="strip-tutup" id="tombolSampul" type="button" aria-label="Tutup map dan kembali ke sampul">Portofolio</button>
+      <span>Kreator Konten dan Pengelola Media Sosial</span>
+      <span>2026</span>
+    </div>
+    <div class="raksasa-bungkus"><div><p class="raksasa" aria-hidden="true">Portofolio</p></div></div>
+  </header>
+
+  <!-- ===== MAP UTAMA ===== -->
+  <div class="map" id="peta">
+
+    <!-- Tab navigasi (jangan ubah atribut data-tuju) -->
+    <nav class="tab-baris" role="tablist" aria-label="Navigasi portofolio">
+      <button class="tab" role="tab" data-tuju="beranda">Beranda</button>
+      <button class="tab" role="tab" data-tuju="tentang">Tentang Saya</button>
+      <button class="tab" role="tab" data-tuju="keahlian">Keahlian</button>
+      <button class="tab" role="tab" data-tuju="pengalaman">Pengalaman</button>
+      <button class="tab" role="tab" data-tuju="karya">Karya</button>
+      <button class="tab" role="tab" data-tuju="kontak">Kontak</button>
+    </nav>
+
+    <div class="kertas-intip"></div>
+
+    <!-- ========== SAMPUL MAP (tampilan awal) ========== -->
+    <div class="lapis lapis-cover aktif" id="cover">
+      <div class="tag tag-edisi"><span>Edisi 2026</span><i aria-hidden="true">@</i></div>
+
+      <!-- UBAH: slogan singkat -->
+      <p class="slogan">MERANCANG KONTEN,<br>MEMBANGUN CERITA</p>
+
+      <div class="nama-blok">
+        <!-- UBAH: nama Anda -->
+        <strong>[NAMA<br>ANDA]</strong>
+        <span>Kreator Konten dan Pengelola Media Sosial</span>
+      </div>
+
+      <ul class="tag tag-daftar">
+        <li>Strategi Konten</li>
+        <li>Pembuatan Konten</li>
+        <li>Pengelolaan Media Sosial</li>
+      </ul>
+
+      <p class="petunjuk">Pilih salah satu tab untuk membuka map</p>
+    </div>
+
+      <!-- ========== BERANDA ========== -->
+      <section class="lapis halaman" id="beranda">
+        <div class="row align-items-center g-4">
+          <div class="col-md-7 order-2 order-md-1">
+            <p class="kecil">Portofolio digital</p>
+            <!-- UBAH: nama, profesi, deskripsi -->
+            <h1 class="judul-besar">[Nama Lengkap Anda]</h1>
+            <p class="profesi">Kreator Konten dan Pengelola Media Sosial</p>
+            <p class="isi">[Tulis deskripsi singkat tentang diri Anda dalam dua sampai tiga kalimat.]</p>
+            <button class="tombol" data-tuju="tentang">Jelajahi Portofolio</button>
+          </div>
+          <div class="col-md-5 order-1 order-md-2">
+            <!-- UBAH: ganti file assets/img/foto-profil.svg (atau ubah nama berkas pada src) -->
+            <figure class="foto"><img src="assets/img/foto-profil.svg" alt="Foto profil pemilik portofolio" width="400" height="480"></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TENTANG SAYA ========== -->
+      <section class="lapis halaman" id="tentang">
+        <h2>Tentang Saya</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h3>Perkenalan</h3>
+            <p class="isi">[Perkenalkan diri Anda: nama, kota asal, dan hal yang Anda sukai dalam dunia kreatif digital.]</p>
+            <h3>Pendidikan</h3>
+            <p class="isi">[Nama sekolah atau perguruan tinggi, program studi, dan tahun.]</p>
+          </div>
+          <div class="col-lg-5">
+            <h3>Minat</h3>
+            <ul class="daftar">
+              <li>[Minat pertama]</li>
+              <li>[Minat kedua]</li>
+              <li>[Minat ketiga]</li>
+            </ul>
+            <h3>Tujuan Pengembangan Diri</h3>
+            <p class="isi">[Jelaskan hal yang ingin Anda pelajari dan capai ke depan.]</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== KEAHLIAN ========== -->
+      <section class="lapis halaman" id="keahlian">
+        <h2>Keahlian</h2>
+        <p class="isi">Atur panjang bilah pada atribut <code>--level</code> sesuai kemampuan Anda (0% sampai 100%).</p>
+        <!-- UBAH: nama keahlian dan nilai --level -->
+        <ul class="keahlian">
+          <li><span>Perencanaan konten</span><div class="bilah"><i style="--level:60%"></i></div></li>
+          <li><span>Desain grafis</span><div class="bilah"><i style="--level:60%"></i></div></li>
+          <li><span>Pengelolaan media sosial</span><div class="bilah"><i style="--level:60%"></i></div></li>
+          <li><span>Penyuntingan video</span><div class="bilah"><i style="--level:60%"></i></div></li>
+          <li><span>Penulisan konten</span><div class="bilah"><i style="--level:60%"></i></div></li>
+          <li><span>Fotografi</span><div class="bilah"><i style="--level:60%"></i></div></li>
+        </ul>
+      </section>
+
+      <!-- ========== PENGALAMAN ========== -->
+      <section class="lapis halaman" id="pengalaman">
+        <h2>Pengalaman</h2>
+        <!-- UBAH: salin blok .butir untuk menambah pengalaman; hanya isi pengalaman yang benar-benar Anda miliki -->
+        <div class="garis-waktu">
+          <article class="butir">
+            <span class="jenis">Organisasi</span>
+            <h3>[Nama organisasi]</h3>
+            <p class="periode">[Periode, misalnya 2023 sampai sekarang]</p>
+            <p class="isi">[Peran dan kontribusi Anda.]</p>
+          </article>
+          <article class="butir">
+            <span class="jenis">Kepanitiaan</span>
+            <h3>[Nama kegiatan dan jabatan]</h3>
+            <p class="periode">[Periode]</p>
+            <p class="isi">[Peran dan kontribusi Anda.]</p>
+          </article>
+          <article class="butir">
+            <span class="jenis">Proyek</span>
+            <h3>[Nama proyek atau kegiatan]</h3>
+            <p class="periode">[Periode]</p>
+            <p class="isi">[Peran dan kontribusi Anda.]</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== KARYA ========== -->
+      <section class="lapis halaman" id="karya">
+        <h2>Karya dan Proyek</h2>
+        <p class="isi">Pilih kategori untuk menyaring karya, lalu klik gambar untuk melihat ukuran yang lebih besar.</p>
+        <!-- Tombol penyaring: nilai data-filter harus sama dengan data-kategori pada tiap karya -->
+        <div class="filter" role="group" aria-label="Saring karya berdasarkan kategori">
+          <button type="button" class="btn btn-sm btn-dark" data-filter="semua">Semua</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" data-filter="desain">Desain</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" data-filter="konten">Konten</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" data-filter="poster">Poster</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" data-filter="proyek">Proyek</button>
+        </div>
+        <!-- UBAH: data-gambar = berkas gambar besar, data-judul = keterangan.
+             Letakkan gambar Anda di folder assets/img/ -->
+        <div class="row g-3">
+          <div class="col-6 col-lg-4 item-karya" data-kategori="desain"><button class="karya" data-gambar="assets/img/karya-1.svg" data-judul="Karya 1 · Desain"><img src="assets/img/karya-1.svg" alt="Karya 1: desain" loading="lazy" width="800" height="600"></button><span class="badge text-bg-primary mt-2">Desain</span></div>
+          <div class="col-6 col-lg-4 item-karya" data-kategori="konten"><button class="karya" data-gambar="assets/img/karya-2.svg" data-judul="Karya 2 · Konten media sosial"><img src="assets/img/karya-2.svg" alt="Karya 2: konten media sosial" loading="lazy" width="800" height="600"></button><span class="badge text-bg-primary mt-2">Konten</span></div>
+          <div class="col-6 col-lg-4 item-karya" data-kategori="poster"><button class="karya" data-gambar="assets/img/karya-3.svg" data-judul="Karya 3 · Poster"><img src="assets/img/karya-3.svg" alt="Karya 3: poster" loading="lazy" width="800" height="600"></button><span class="badge text-bg-primary mt-2">Poster</span></div>
+          <div class="col-6 col-lg-4 item-karya" data-kategori="proyek"><button class="karya" data-gambar="assets/img/karya-4.svg" data-judul="Karya 4 · Proyek kreatif"><img src="assets/img/karya-4.svg" alt="Karya 4: proyek kreatif" loading="lazy" width="800" height="600"></button><span class="badge text-bg-primary mt-2">Proyek</span></div>
+          <div class="col-6 col-lg-4 item-karya" data-kategori="poster"><button class="karya" data-gambar="assets/img/karya-5.svg" data-judul="Karya 5 · Publikasi digital"><img src="assets/img/karya-5.svg" alt="Karya 5: publikasi digital" loading="lazy" width="800" height="600"></button><span class="badge text-bg-primary mt-2">Poster</span></div>
+          <div class="col-6 col-lg-4 item-karya" data-kategori="desain"><button class="karya" data-gambar="assets/img/karya-6.svg" data-judul="Karya 6 · Desain"><img src="assets/img/karya-6.svg" alt="Karya 6: desain" loading="lazy" width="800" height="600"></button><span class="badge text-bg-primary mt-2">Desain</span></div>
+        </div>
+      </section>
+
+      <!-- ========== KONTAK ========== -->
+      <section class="lapis halaman" id="kontak">
+        <h2>Kontak</h2>
+        <p class="isi">Mari berdiskusi tentang kolaborasi atau peluang kerja sama.</p>
+        <!-- UBAH: ganti alamat email dan tautan akun Anda -->
+        <ul class="kontak">
+          <li><span>Email</span><a href="mailto:alamat@contoh.com" id="alamatEmail">alamat@contoh.com</a><button type="button" class="btn btn-sm btn-outline-dark" id="salinEmail">Salin</button></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">@[nama_pengguna]</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/" target="_blank" rel="noopener">[Nama Anda]</a></li>
+        </ul>
+      </section>
+  </div>
+</main>
+
+<!-- Jendela pembesar karya -->
+<div class="modal fade" id="jendelaKarya" tabindex="-1" aria-label="Pratinjau karya" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-2">
+        <img id="gambarBesar" src="" alt="" class="img-fluid w-100">
+        <p id="keteranganBesar" class="mb-0 mt-2 px-2"></p>
+      </div>
+      <div class="modal-footer border-0 pt-0"><button type="button" class="tombol tombol-kecil" data-bs-dismiss="modal">Tutup</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toastSalin" class="toast text-bg-dark" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2200">
+    <div class="toast-body">Alamat email berhasil disalin.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/skrip.js"></script>
+</body>
+</html>
